@@ -1,0 +1,24 @@
+# Render WEB service: it gets a public URL, so UptimeRobot can ping /health.
+# (A "Background Worker" has no URL and cannot be monitored over HTTP.)
+#
+# IMPORTANT — persistence: the autolike APIs, the default API and every user's language
+# live in a SQLite file. On Render's FREE plan the disk is wiped on every redeploy/restart,
+# so that data is lost. To keep it, use a paid plan and uncomment the disk below
+# (or deploy on Railway with a volume, or on a VPS).
+services:
+  - type: web
+    name: free-fire-autolike-bot
+    runtime: docker
+    plan: free                      # use "starter" if you enable the disk
+    healthCheckPath: /health
+    # disk:
+    #   name: bot-data
+    #   mountPath: /app/data
+    #   sizeGB: 1
+    envVars:
+      - { key: DB_PATH, value: /app/data/bot.db }
+      - { key: API_ID, sync: false }
+      - { key: API_HASH, sync: false }
+      - { key: BOT_TOKEN, sync: false }
+      - { key: OWNER_ID, sync: false }
+      - { key: ADMIN_IDS, sync: false }

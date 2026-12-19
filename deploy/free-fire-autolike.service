@@ -1,0 +1,20 @@
+# /etc/systemd/system/free-fire-autolike.service
+[Unit]
+Description=Free Fire Autolike Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/FreeFireAutolikeBot
+EnvironmentFile=/opt/FreeFireAutolikeBot/.env
+ExecStart=/opt/FreeFireAutolikeBot/.venv/bin/python main.py
+Restart=on-failure
+RestartSec=5
+# systemd sends SIGTERM -> the bot shuts down gracefully
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
